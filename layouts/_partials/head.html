@@ -12,8 +12,12 @@
 <link rel="mask-icon" href="{{ "safari-pinned-tab.svg" | absURL }}" color="#080f1a" />
 <meta name="theme-color" content="#080f1a" />
 
-{{/* Hugo's own Google Analytics tag, using services.googleAnalytics in hugo.toml. */}}
-{{ partial "google_analytics.html" . }}
+{{/* Google Analytics with cookie consent, from exalynt.com/consent.js: one script
+     for exalynt.com, the README, and this blog, so the measurement ID and the
+     consent rules live in one place (the site repository). Published builds only. */}}
+{{ if hugo.IsProduction }}
+<script async src="https://exalynt.com/consent.js"></script>
+{{ end }}
 
 <meta property="og:type" content="{{ if .IsPage }}article{{ else }}website{{ end }}" />
 <meta property="og:title" content="{{ if .IsHome }}{{ .Site.Title }}{{ else }}{{ .Title }}{{ end }}" />

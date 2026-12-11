@@ -7,11 +7,6 @@ buildDrafts = false
 buildFuture = false
 buildExpired = false
 
-# Google Analytics 4: the "Exalynt Site" stream that exalynt.com and the
-# README also use, so one visitor's path across them reads as one journey.
-[services.googleAnalytics]
-  ID = 'G-9TX7JLEB2C'
-
 [pagination]
   pagerSize = 10
 

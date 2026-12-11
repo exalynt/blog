@@ -19,6 +19,11 @@
       {{ with .Site.GetPage "/" }}{{ with .OutputFormats.Get "RSS" }}
         <a href="{{ .RelPermalink }}">RSS</a>
       {{ end }}{{ end }}
+      {{ with .Site.Params.siteURL }}
+        <a href="{{ . }}/privacy">Privacy</a>
+      {{ end }}
+      {{/* Opens the cookie choice: exalynt.com/consent.js handles any link to #cookie-settings. */}}
+      <a href="#cookie-settings">Cookie settings</a>
     </nav>
     <div class="footer-meta">
       {{ with .Site.Params.gitHubURL }}
