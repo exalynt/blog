@@ -75,8 +75,61 @@
     update();
   }
 
+  // Open post images in a full-screen viewer. Click, Enter, or Space opens
+  // one; a click anywhere, the close button, or Escape closes it. Images that
+  // are already links keep going wherever they link.
+  function initLightbox() {
+    var images = document.querySelectorAll(".post-content img");
+    if (!images.length || typeof HTMLDialogElement !== "function") return;
+
+    var dialog = document.createElement("dialog");
+    dialog.className = "lightbox";
+    dialog.setAttribute("aria-label", "Image viewer");
+    dialog.innerHTML =
+      '<button type="button" class="lightbox-close" aria-label="Close image">&times;</button>' +
+      '<figure class="lightbox-figure"><img alt="" /><figcaption></figcaption></figure>';
+    document.body.appendChild(dialog);
+
+    var full = dialog.querySelector("img");
+    var caption = dialog.querySelector("figcaption");
+
+    function open(img) {
+      full.src = img.currentSrc || img.src;
+      full.alt = img.alt;
+      var figure = img.closest("figure");
+      var source = figure && figure.querySelector("figcaption");
+      caption.textContent = source ? source.textContent.trim() : "";
+      caption.hidden = !caption.textContent;
+      dialog.showModal();
+    }
+
+    dialog.addEventListener("click", function () {
+      dialog.close();
+    });
+    dialog.addEventListener("close", function () {
+      full.removeAttribute("src");
+    });
+
+    images.forEach(function (img) {
+      if (img.closest("a")) return;
+      img.classList.add("zoomable");
+      img.tabIndex = 0;
+      img.setAttribute("aria-haspopup", "dialog");
+      img.addEventListener("click", function () {
+        open(img);
+      });
+      img.addEventListener("keydown", function (event) {
+        if (event.key === "Enter" || event.key === " ") {
+          event.preventDefault();
+          open(img);
+        }
+      });
+    });
+  }
+
   document.addEventListener("DOMContentLoaded", function () {
     initTocHighlight();
+    initLightbox();
 
     var btn = document.getElementById("theme-toggle");
     if (btn) {
