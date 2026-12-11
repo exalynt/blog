@@ -1107,6 +1107,18 @@ a {
   margin-top: 16px;
 }
 
+/* Subheads from the subhead shortcode: a muted line tucked under its heading */
+.post-content h2 + .subhead,
+.post-content h3 + .subhead {
+  margin-top: 4px;
+}
+
+.post-content .subhead {
+  font-size: 1.05em;
+  font-style: italic;
+  color: color-mix(in srgb, var(--text) 80%, transparent);
+}
+
 .post-content strong {
   color: var(--ink);
 }
@@ -1159,6 +1171,81 @@ a {
 
 .post-content .callout p {
   margin: 0;
+}
+
+/* Sidenotes from the sidenote shortcode: a dotted phrase whose note opens below its line on hover, tap, or focus */
+.post-content p:has(.sidenote) {
+  position: relative;
+}
+
+.post-content .sidenote {
+  text-decoration: underline dotted;
+  text-decoration-color: var(--accent);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+  cursor: help;
+  border-radius: 3px;
+}
+
+.post-content .sidenote:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* No top or bottom: the note opens just below the line with its phrase.
+   Left and right pin it to the paragraph's width. */
+.post-content .sidenote-note {
+  position: absolute;
+  left: 0;
+  right: 0;
+  z-index: 5;
+  display: block;
+  /* As a block, it already starts just below the phrase's line */
+  margin-top: 6px;
+  padding: 12px 16px;
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--accent);
+  border-radius: 8px;
+  background: var(--bg-alt);
+  box-shadow: var(--shadow-lift);
+  font-size: 0.85em;
+  line-height: 1.6;
+  color: var(--text);
+  text-decoration: none;
+  cursor: auto;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-4px);
+  transition: opacity 0.15s ease, transform 0.15s ease, visibility 0s linear 0.25s;
+}
+
+.post-content .sidenote:hover .sidenote-note,
+.post-content .sidenote:focus-within .sidenote-note {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  transition-delay: 0s;
+}
+
+.post-content .sidenote-label {
+  display: block;
+  margin-bottom: 4px;
+  font-size: 0.8em;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--accent-ink);
+}
+
+.post-content .sidenote-paren {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .post-content .sidenote-note {
+    transform: none;
+    transition: none;
+  }
 }
 
 /* Markdown footnotes, used as a post's references */
@@ -1239,6 +1326,25 @@ a {
   height: auto;
   border-radius: 8px;
   border: 1px solid var(--border);
+}
+
+/* Figures from Hugo's figure shortcode: a smaller, muted caption so it doesn't read as body text */
+.post-content figure {
+  margin: 2em 0;
+}
+
+.post-content figcaption {
+  margin-top: 10px;
+  font-size: 0.85em;
+  line-height: 1.5;
+  font-style: italic;
+  text-align: center;
+  text-wrap: balance;
+  color: color-mix(in srgb, var(--text) 75%, transparent);
+}
+
+.post-content figcaption p {
+  margin: 0;
 }
 
 .post-content hr {

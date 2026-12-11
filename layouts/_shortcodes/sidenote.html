@@ -1,0 +1,3 @@
+{{- /* An inline side note: the phrase it's about gets a dotted underline, and the note opens below that line on hover, or on tap or keyboard focus. Without CSS it reads as a parenthetical. {{< sidenote "phrase in the sentence" >}}The note, in Markdown.{{< /sidenote >}} */ -}}
+<span class="sidenote" tabindex="0">{{ .Get 0 }}<span class="sidenote-note" role="note"><span class="sidenote-paren"> (</span><span class="sidenote-label">Side note<span class="sidenote-paren">:</span></span> {{ .Inner | .Page.RenderString }}<span class="sidenote-paren">)</span></span></span>
+{{- /**/ -}}
