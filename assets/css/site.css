@@ -1173,6 +1173,14 @@ a {
   margin: 0;
 }
 
+/* Underlines from the underline shortcode: emphasis in the text's own color, so it doesn't read as a link */
+.post-content .underline {
+  text-decoration: underline;
+  text-decoration-color: currentColor;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+}
+
 /* Sidenotes from the sidenote shortcode: a dotted phrase whose note opens below its line on hover, tap, or focus */
 .post-content p:has(.sidenote) {
   position: relative;
