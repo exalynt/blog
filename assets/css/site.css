@@ -1636,19 +1636,28 @@ html:has(.lightbox[open]) {
   background: var(--accent-tint);
 }
 
-/* Footer — deep band in both themes, as site's .surface-dark.deep */
+/* Footer — follows the theme: a mist band in light, the deep band in dark */
 
 .site-footer {
-  --ink: var(--color-text-primary-dark);
-  --text: var(--color-text-secondary-dark);
-  --border: rgb(255 255 255 / 12%);
+  --footer-bg: var(--color-mist);
 
   position: relative;
   overflow: hidden;
   margin-top: auto;
   padding: 72px 0 32px;
-  background: var(--color-deep);
+  background: var(--footer-bg);
+  border-top: 1px solid var(--border);
   color: var(--text);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .site-footer {
+    --footer-bg: var(--color-deep);
+  }
+}
+
+:root[data-theme="dark"] .site-footer {
+  --footer-bg: var(--color-deep);
 }
 
 .site-footer::before {
@@ -1665,7 +1674,7 @@ html:has(.lightbox[open]) {
   right: -60px;
   width: 520px;
   height: 520px;
-  color: var(--color-white);
+  color: var(--ink);
   opacity: 0.035;
 }
 
