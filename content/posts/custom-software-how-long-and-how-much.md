@@ -70,7 +70,7 @@ When Rosa and the engineer go over the reworked screen together, it looks nothin
 
 ## So Who Carries the Risk When the Plan Changes?
 
-Each of those discoveries changed the work, and none of them was in anyone's plan in the beginning. That's what one of the [Agile principles](https://agilemanifesto.org/principles.html) means by welcoming changing requirements, even late in development.[^agile] It's also why nobody could have honestly put a number on Rosa's project up front. Owners and engineers usually agree on cost with a quote or with hourly billing, and each one puts that risk on a different side. Exalynt takes another approach, built to share it.
+Each of those discoveries changed the work, and none of them was in anyone's plan in the beginning. That's what one of the [Agile principles](https://agilemanifesto.org/principles.html) means by welcoming changing requirements, even late in development.[^agile] It's also why nobody could have honestly put a number on Rosa's project up front. Owners and engineers usually agree on cost with a quote or with hourly billing, and each one puts that risk on a different side. Exalynt takes another approach, built to share that risk between both sides.
 
 ### Quotes
 
