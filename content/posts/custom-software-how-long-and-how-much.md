@@ -60,13 +60,17 @@ The engineer reworks the screen around that choice. A cut still goes straight to
 
 Keeping both of those promises, Sam's 2:00 haircut and Maya's morning call, also takes work nobody had listed on day one. When Maya asks for a call, Kim has to actually see it, so the request needs to land somewhere she already checks every morning, like the voicemails. And because people still book by phone, the website has to check again before it confirms. Otherwise a caller and Sam could both claim the last Thursday opening, and one of them would find out at the front desk.
 
+{{< aside >}}
+Who knew one booking screen would turn up this many details? 😉
+{{< /aside >}}
+
 When Rosa and the engineer go over the reworked screen together, it looks nothing like what she described on day one, and neither of them could have written it down then. Every piece of it is something they worked out together along the way.
 
 {{< figure src="/images/salon-checkpoint.webp" alt="An illustration of the engineer, seen from behind in glasses and a navy sweater, pointing at a booking calendar on a laptop. Rosa, in her black apron, rests her chin on her hand, weighing a decision, while Kim, in her coral cardigan, looks on with a smile." caption="Rosa, Kim, and the engineer go over the reworked booking screen together." >}}
 
 ## So Who Carries the Risk When the Plan Changes?
 
-Each of those discoveries changed the work, and none of them was in anyone's plan in the beginning. That's what one of the [Agile principles](https://agilemanifesto.org/principles.html) means by welcoming changing requirements, even late in development.[^agile] It's also why nobody could have honestly put a number on Rosa's project up front. An owner and an engineer can agree on cost in three common ways, and each one puts that risk somewhere different.
+Each of those discoveries changed the work, and none of them was in anyone's plan in the beginning. That's what one of the [Agile principles](https://agilemanifesto.org/principles.html) means by welcoming changing requirements, even late in development.[^agile] It's also why nobody could have honestly put a number on Rosa's project up front. Owners and engineers usually agree on cost with a quote or with hourly billing, and each one puts that risk on a different side. Exalynt takes another approach, built to share it.
 
 ### Quotes
 

@@ -1,0 +1,5 @@
+{{- /* A labeled note that steps outside the story to talk to the reader: {{< aside >}}...{{< /aside >}}, or {{< aside label="..." >}} to change the "Side note" label */ -}}
+<aside class="aside">
+  <span class="aside-label">{{ .Get "label" | default "Side note" }}</span>
+  {{ .Inner | .Page.RenderString (dict "display" "block") }}
+</aside>
